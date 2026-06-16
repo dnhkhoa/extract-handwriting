@@ -1,0 +1,34 @@
+datasets:
+  - name: 5CD-AI/Viet-Handwriting-OCR-v2
+    role: primary
+    enabled: true
+    output_name: viet_handwriting_ocr_v2
+  - name: 5CD-AI/Viet-Handwriting-OCR
+    role: secondary
+    enabled: true
+    output_name: viet_handwriting_ocr_v1
+  - name: DataStudio/OCR_handwritting_HAT2023
+    role: supplementary
+    enabled: false
+    output_name: hat2023
+
+output:
+  root_dir: training/data/public
+  image_dir: training/data/public/images
+  normalized_jsonl_dir: training/data/public/normalized
+  metadata_dir: training/data/public/metadata
+  failed_dir: training/data/public/failed
+
+processing:
+  image_format: jpg
+  max_samples: null
+  normalize_unicode: true
+  preserve_vietnamese_diacritics: true
+  skip_corrupted_images: true
+  save_failed_samples: true
+
+splitting:
+  train_ratio: 0.80
+  val_ratio: 0.10
+  test_ratio: 0.10
+  seed: 42

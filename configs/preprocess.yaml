@@ -1,0 +1,17 @@
+paper_cleaning:
+  lined:
+    horizontal_kernel_ratio: 0.35
+    max_line_thickness: 5
+  grid:
+    horizontal_kernel_ratio: 0.25
+    vertical_kernel_ratio: 0.20
+    max_line_thickness: 5
+
+illumination:
+  background_kernel: 35
+  clahe_clip_limit: 2.0
+  clahe_tile_grid: [8, 8]
+
+deskew:
+  max_abs_angle: 12.0
+  min_foreground_pixels: 200

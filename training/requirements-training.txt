@@ -1,0 +1,18 @@
+transformers
+datasets
+huggingface_hub
+accelerate
+evaluate
+jiwer
+opencv-python
+Pillow
+numpy
+pandas
+PyYAML
+tqdm
+scikit-learn
+tensorboard
+matplotlib
+
+# Install PyTorch separately so Windows CUDA wheels are not replaced by CPU wheels:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121

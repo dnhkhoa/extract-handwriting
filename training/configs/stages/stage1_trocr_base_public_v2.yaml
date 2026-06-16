@@ -1,0 +1,59 @@
+project:
+  name: vietnamese_handwritten_line_ocr
+  experiment_name: stage1_trocr_base_public_v2
+  seed: 42
+
+paths:
+  train_jsonl: training/data/public/normalized/viet_handwriting_ocr_v2_train.jsonl
+  val_jsonl: training/data/public/normalized/viet_handwriting_ocr_v2_val.jsonl
+  test_jsonl: training/data/public/normalized/viet_handwriting_ocr_v2_test.jsonl
+  output_dir: training/checkpoints/trocr_base/stage1_public_v2
+  experiment_dir: training/experiments/stage1_trocr_base_public_v2
+  report_dir: training/reports/stage1_trocr_base_public_v2
+
+model:
+  profile: trocr_base_handwritten
+  name_or_path: microsoft/trocr-base-handwritten
+  image_height: 64
+  max_image_width: 1024
+  max_target_length: 256
+
+generation:
+  num_beams: 4
+  max_new_tokens: 256
+  length_penalty: 1.0
+
+training:
+  device: auto
+  epochs: 8
+  batch_size: 4
+  eval_batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.08
+  scheduler: cosine
+  fp16: true
+  bf16: false
+  gradient_checkpointing: true
+  gradient_clip_norm: 1.0
+  eval_steps: 1000
+  save_steps: 1000
+  logging_steps: 50
+  save_total_limit: 3
+  early_stopping_patience: 6
+  num_workers: 2
+  pin_memory: true
+  persistent_workers: false
+  resume_from_checkpoint: null
+  allow_cpu: false
+
+augment:
+  enabled: true
+  rotation_deg: 1.5
+  brightness: 0.10
+  contrast: 0.10
+  gaussian_noise: 0.01
+  blur_prob: 0.05
+  perspective_prob: 0.05
+  grid_noise_prob: 0.0

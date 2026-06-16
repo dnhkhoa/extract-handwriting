@@ -1,0 +1,8 @@
+# Optional R&D dependencies for Unsloth VLM fine-tuning.
+# Keep separate from requirements-training.txt because Unsloth/Triton/bitsandbytes
+# resolution is platform and CUDA-version sensitive on Windows.
+unsloth
+trl
+peft
+bitsandbytes
+

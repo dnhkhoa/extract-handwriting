@@ -1,0 +1,72 @@
+project:
+  name: vietnamese_handwritten_line_ocr
+  experiment_name: stage3_trocr_base_domain_adapt
+  seed: 42
+
+paths:
+  train_jsonl: training/data/mixed/stage3_domain_train.jsonl
+  val_jsonl: training/data/mixed/stage3_domain_val.jsonl
+  test_jsonl: training/data/mixed/stage3_domain_test.jsonl
+  output_dir: training/checkpoints/trocr_base/stage3_domain_adapt
+  experiment_dir: training/experiments/stage3_trocr_base_domain_adapt
+  report_dir: training/reports/stage3_trocr_base_domain_adapt
+
+model:
+  profile: trocr_base_handwritten
+  name_or_path: training/checkpoints/trocr_base/stage1_public_v2/best
+  image_height: 64
+  max_image_width: 1024
+  max_target_length: 256
+
+generation:
+  num_beams: 4
+  max_new_tokens: 256
+  length_penalty: 1.0
+
+training:
+  device: auto
+  epochs: 4
+  batch_size: 4
+  eval_batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 8.0e-6
+  weight_decay: 0.01
+  warmup_ratio: 0.03
+  scheduler: cosine
+  fp16: true
+  bf16: false
+  gradient_checkpointing: true
+  gradient_clip_norm: 1.0
+  eval_steps: 500
+  save_steps: 500
+  logging_steps: 50
+  save_total_limit: 3
+  early_stopping_patience: 4
+  num_workers: 2
+  pin_memory: true
+  persistent_workers: false
+  resume_from_checkpoint: null
+  allow_cpu: false
+
+sampling:
+  enabled: true
+  report_path: training/experiments/stage3_trocr_base_domain_adapt/sampling_distribution.json
+  source_weights:
+    custom: 3.0
+    5CD-AI/Viet-Handwriting-OCR-v2: 0.3
+    5CD-AI/Viet-Handwriting-OCR: 0.3
+  paper_type_weights:
+    grid: 1.2
+    lined: 1.2
+    blank: 1.0
+    unknown: 0.5
+
+augment:
+  enabled: true
+  rotation_deg: 1.0
+  brightness: 0.05
+  contrast: 0.05
+  gaussian_noise: 0.005
+  blur_prob: 0.02
+  perspective_prob: 0.03
+  grid_noise_prob: 0.05

@@ -1,0 +1,53 @@
+project:
+  name: vietnamese_handwritten_line_ocr
+  experiment_name: trocr_vietnamese_line_v1
+  seed: 42
+
+paths:
+  train_jsonl: training/data/public/normalized/viet_handwriting_ocr_v2_train.jsonl
+  val_jsonl: training/data/public/normalized/viet_handwriting_ocr_v2_val.jsonl
+  test_jsonl: training/data/public/normalized/viet_handwriting_ocr_v2_test.jsonl
+  output_dir: training/checkpoints/trocr
+  experiment_dir: training/experiments/trocr_vietnamese_line_v1
+  report_dir: training/reports/error_analysis
+
+model:
+  name_or_path: microsoft/trocr-base-handwritten
+  image_height: 64
+  max_image_width: 1024
+  max_target_length: 192
+
+training:
+  device: auto
+  epochs: 30
+  batch_size: 4
+  eval_batch_size: 4
+  gradient_accumulation_steps: 2
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  scheduler: cosine
+  fp16: true
+  gradient_clip_norm: 1.0
+  eval_steps: 500
+  save_steps: 500
+  logging_steps: 50
+  early_stopping_patience: 5
+  num_workers: 2
+  resume_from_checkpoint: null
+  allow_cpu: false
+
+data:
+  normalize_unicode: true
+  preserve_diacritics: true
+  split_by_writer: true
+
+augment:
+  enabled: true
+  rotation_deg: 2
+  brightness: 0.15
+  contrast: 0.15
+  gaussian_noise: 0.03
+  blur_prob: 0.10
+  perspective_prob: 0.15
+  grid_noise_prob: 0.10

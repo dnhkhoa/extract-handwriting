@@ -1,0 +1,82 @@
+{
+  "input_path": "D:\\trich xuat chu viet tay\\handwriting_ocr\\data\\samples\\sample_page.png",
+  "original_copy_path": "outputs\\sample_cli_run\\original\\sample_page.png",
+  "pages": [
+    {
+      "page_id": "page_0001",
+      "paper_type": "lined",
+      "normalization": {
+        "resize_scale": 1.0,
+        "skew_angle": 0.0,
+        "page_boundary_found": false
+      },
+      "text": "",
+      "lines": [
+        {
+          "line_id": "line_0001",
+          "bbox": [
+            108,
+            188,
+            429,
+            39
+          ],
+          "text": "",
+          "confidence": null,
+          "model_name": "dummy-structure-test",
+          "metadata": {
+            "note": "Dummy recognizer produced empty text.",
+            "width": 445,
+            "height": 55
+          },
+          "crop_path": "outputs\\sample_cli_run\\line_crops\\page_0001\\page_0001_line_0001.png",
+          "page_id": "page_0001",
+          "paper_type": "lined"
+        },
+        {
+          "line_id": "line_0002",
+          "bbox": [
+            84,
+            308,
+            733,
+            40
+          ],
+          "text": "",
+          "confidence": null,
+          "model_name": "dummy-structure-test",
+          "metadata": {
+            "note": "Dummy recognizer produced empty text.",
+            "width": 749,
+            "height": 56
+          },
+          "crop_path": "outputs\\sample_cli_run\\line_crops\\page_0001\\page_0001_line_0002.png",
+          "page_id": "page_0001",
+          "paper_type": "lined"
+        },
+        {
+          "line_id": "line_0003",
+          "bbox": [
+            113,
+            428,
+            779,
+            40
+          ],
+          "text": "",
+          "confidence": null,
+          "model_name": "dummy-structure-test",
+          "metadata": {
+            "note": "Dummy recognizer produced empty text.",
+            "width": 795,
+            "height": 56
+          },
+          "crop_path": "outputs\\sample_cli_run\\line_crops\\page_0001\\page_0001_line_0003.png",
+          "page_id": "page_0001",
+          "paper_type": "lined"
+        }
+      ],
+      "debug": {
+        "normalized_image_path": "outputs\\sample_cli_run\\debug\\page_0001\\normalization_05_deskewed.png",
+        "line_boxes_image_path": "outputs\\sample_cli_run\\debug\\page_0001\\lines_02_boxes.png"
+      }
+    }
+  ]
+}

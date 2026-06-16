@@ -1,0 +1,16 @@
+paths:
+  annotations_jsonl: training/data/custom/annotations/line_annotations.jsonl
+  output_dir: training/data/prepared
+  report_dir: training/experiments/dataset_preparation
+
+split:
+  train: 0.80
+  val: 0.10
+  test: 0.10
+  seed: 42
+  split_by_writer: true
+
+data:
+  normalize_unicode: true
+  preserve_diacritics: true
+  allowed_image_extensions: [".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff"]

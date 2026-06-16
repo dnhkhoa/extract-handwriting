@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "run_id": "demo_ocr_001",
+  "created_at": "2026-05-29T11:59:00+07:00",
+  "input": {
+    "original_filename": "anonymized_sample_page.png",
+    "file_type": "image",
+    "page_count": 1,
+    "paper_type_requested": "auto"
+  },
+  "model": {
+    "recognizer_name": "fine_tuned_trocr_vietnamese_line",
+    "model_path": "models/trocr",
+    "model_version": "trocr_vietnamese_line_v1"
+  },
+  "pages": [
+    {
+      "page_id": "page_0001",
+      "paper_type_detected": "lined",
+      "normalization": {
+        "resize_scale": 1.0,
+        "skew_angle": 0.0,
+        "page_boundary_found": false
+      },
+      "artifacts": {
+        "original_copy": "outputs/demo/original/anonymized_sample_page.png",
+        "normalized_image": "outputs/demo/debug/page_0001/normalization_05_deskewed.png",
+        "cleaned_image": "outputs/demo/debug/page_0001/paper_01_cleaned.png",
+        "line_boxes_image": "outputs/demo/debug/page_0001/lines_02_boxes.png"
+      },
+      "lines": [
+        {
+          "line_id": "line_0001",
+          "bbox": [108, 188, 429, 39],
+          "crop_path": "outputs/demo/line_crops/page_0001/page_0001_line_0001.png",
+          "raw_text": "Hôm nay em học tiếng Việt",
+          "normalized_text": "Hôm nay em học tiếng Việt",
+          "confidence": 0.91,
+          "model_name": "trocr_vietnamese_line_v1",
+          "review_required": false,
+          "warnings": []
+        }
+      ],
+      "text": "Hôm nay em học tiếng Việt"
+    }
+  ],
+  "document_text": "Hôm nay em học tiếng Việt",
+  "quality": {
+    "num_pages": 1,
+    "num_lines": 1,
+    "low_confidence_lines": 0,
+    "review_required": false
+  }
+}

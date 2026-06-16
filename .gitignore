@@ -1,0 +1,89 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.venv_train/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cert
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Runtime outputs
+outputs/
+logs/
+*.log
+*.tmp
+*.temp
+
+# ML datasets and generated training artifacts
+data/external/*
+data/custom/pages/*
+data/custom/lines/*
+data/samples/*
+training/data/custom/lines/*
+training/data/prepared/*.jsonl
+training/data/public/
+training/cache/
+training/checkpoints/*
+training/experiments/*/
+training/reports/
+models/
+unsloth_compiled_cache/
+
+# Keep documentation placeholders
+!data/external/.gitkeep
+!data/custom/pages/.gitkeep
+!data/custom/lines/.gitkeep
+!data/samples/.gitkeep
+!training/checkpoints/README.md
+!training/experiments/README.md
+!training/experiments/.gitkeep
+!training/data/README_DATA.md
+!training/data/custom/annotations/
+!training/data/custom/annotations/.gitkeep
+!training/data/custom/lines/.gitkeep
+!training/data/prepared/.gitkeep
+
+# Model and dataset binary artifacts
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+*.parquet
+*.arrow
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+
+# Archives generated for sharing
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz

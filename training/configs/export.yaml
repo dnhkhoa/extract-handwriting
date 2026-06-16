@@ -1,0 +1,8 @@
+paths:
+  config_snapshot: training/configs/trocr_finetune.yaml
+  metrics_path: training/experiments/trocr_vietnamese_line_v1/best_metrics.json
+
+export:
+  model_name: vietnamese-trocr-handwritten-line
+  include_processor: true
+  deployment_note: "Line-level Vietnamese handwritten OCR model. Inputs must be cropped text lines."

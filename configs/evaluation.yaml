@@ -1,0 +1,4 @@
+evaluation:
+  normalize_unicode: true
+  group_by_fields: ["paper_type"]
+  reports_dir: outputs/reports

@@ -1,0 +1,67 @@
+project:
+  name: vietnamese_handwritten_line_ocr
+  experiment_name: stage2_trocr_large_mixed_public
+  seed: 42
+
+paths:
+  train_jsonl: training/data/mixed/stage2_public_train.jsonl
+  val_jsonl: training/data/mixed/stage2_public_val.jsonl
+  test_jsonl: training/data/mixed/stage2_public_test.jsonl
+  output_dir: training/checkpoints/trocr_large/stage2_mixed_public
+  experiment_dir: training/experiments/stage2_trocr_large_mixed_public
+  report_dir: training/reports/stage2_trocr_large_mixed_public
+
+model:
+  profile: trocr_large_handwritten
+  name_or_path: training/checkpoints/trocr_large/stage1_public_v2/best
+  image_height: 64
+  max_image_width: 1280
+  max_target_length: 320
+
+generation:
+  num_beams: 4
+  max_new_tokens: 320
+  length_penalty: 1.0
+
+training:
+  device: auto
+  epochs: 5
+  batch_size: 2
+  eval_batch_size: 2
+  gradient_accumulation_steps: 8
+  learning_rate: 1.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  scheduler: cosine
+  fp16: true
+  bf16: false
+  gradient_checkpointing: true
+  gradient_clip_norm: 1.0
+  eval_steps: 1000
+  save_steps: 1000
+  logging_steps: 50
+  save_total_limit: 3
+  early_stopping_patience: 5
+  num_workers: 4
+  pin_memory: true
+  persistent_workers: true
+  resume_from_checkpoint: null
+  allow_cpu: false
+
+sampling:
+  enabled: true
+  report_path: training/experiments/stage2_trocr_large_mixed_public/sampling_distribution.json
+  source_weights:
+    5CD-AI/Viet-Handwriting-OCR-v2: 1.0
+    5CD-AI/Viet-Handwriting-OCR: 0.8
+    DataStudio/OCR_handwritting_HAT2023: 0.4
+
+augment:
+  enabled: true
+  rotation_deg: 1.5
+  brightness: 0.10
+  contrast: 0.10
+  gaussian_noise: 0.01
+  blur_prob: 0.05
+  perspective_prob: 0.05
+  grid_noise_prob: 0.0

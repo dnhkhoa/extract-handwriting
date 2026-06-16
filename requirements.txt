@@ -1,0 +1,14 @@
+opencv-python>=4.8
+Pillow>=10.0
+numpy>=1.24
+PyYAML>=6.0
+tqdm>=4.66
+pandas>=2.0
+jiwer>=3.0
+streamlit>=1.32
+
+# Optional PDF support. Install when processing PDFs.
+PyMuPDF>=1.23
+
+# Optional model/dataset adapters. Install only when needed:
+# pip install "transformers>=4.40" "torch>=2.1" "datasets>=2.18" "vietocr>=0.3.13"

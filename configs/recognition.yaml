@@ -1,0 +1,15 @@
+recognizers:
+  dummy:
+    enabled: true
+    model_name: dummy-structure-test
+  vietocr:
+    enabled: false
+    config_path:
+    weights_path:
+    hf_model_id: DungHugging/vietocr-handwritten-finetune
+  trocr:
+    enabled: false
+    hf_model_id: microsoft/trocr-base-handwritten
+  htr_vt:
+    enabled: false
+    checkpoint_path:
